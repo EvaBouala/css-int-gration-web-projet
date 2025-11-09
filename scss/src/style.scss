@@ -1,0 +1,434 @@
+@use "mixins.scss" as *;
+@import url("https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&display=swap");
+
+body {
+  font-family: "Ubuntu", sans-serif;
+}
+
+.header {
+  background-image: linear-gradient(to bottom, $red-wine, #923029);
+  padding: 22px 0;
+
+  @include responsive-mobile {
+    padding: 12px 0;
+  }
+}
+
+.navbar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  .titre_home {
+    margin: 20px 0px;
+    font-size: 33px;
+    color: $secondary-color;
+
+    @include responsive-mobile {
+      font-size: 24px;
+      margin: 10px 0;
+    }
+  }
+
+  .nav-list {
+    padding: 0px 0px 0px 200px;
+    list-style: none;
+    display: flex;
+    gap: 45px;
+    margin: 0px;
+
+    a {
+      text-decoration: none;
+      color: $secondary-color;
+      font-size: 20px;
+      position: relative;
+
+      &::after {
+        content: "";
+        position: absolute;
+        bottom: -3px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background-color: #cbba80;
+        transition: width 0.3s ease-in-out;
+      }
+
+      &:hover::after {
+        width: 100%;
+      }
+
+      &:hover {
+        color: #d4bd72;
+        transition: color 0.3s ease;
+      }
+    }
+
+    .connection {
+      margin-left: 35px;
+    }
+
+    @include responsive-mobile {
+      flex-direction: column;
+      padding: 0;
+      gap: 20px;
+      align-items: center;
+
+      a {
+        font-size: 18px;
+      }
+
+      .connection {
+        margin-left: 0;
+      }
+    }
+  }
+}
+
+.main {
+  .hero_section1 {
+    padding: 266px 0;
+    background-image: url("images-css/home.jpg");
+    background-size: cover;
+    @include img-precision;
+
+    .hero_content {
+      position: relative;
+      z-index: 1;
+      margin: 0px 1050px 0px 160px;
+      transform: translateY(-140px);
+
+      .gros-titre-section1 {
+        font-size: 70px;
+        color: $secondary-color;
+        margin-bottom: 20px;
+        font-family: "Playfair Display", serif;
+      }
+
+      .bouton-achat-section1 {
+        @include button-style1;
+        @include button-style-hover($hover-bg-color, $box-shadow-hover);
+      }
+
+      @include responsive-mobile {
+        margin: 0 20px;
+        transform: translateY(0);
+
+        .gros-titre-section1 {
+          font-size: 36px;
+          text-align: center;
+        }
+
+        .bouton-achat-section1 {
+          display: block;
+          margin: 0 auto;
+        }
+      }
+    }
+
+    @include responsive-mobile {
+      padding: 120px 0;
+      background-position: center;
+    }
+  }
+
+  .section2 {
+    padding: 200px 0px 0px 0px;
+    background-image: linear-gradient(to bottom, $red-wine, #984c46);
+    text-align: center;
+
+    .section2-content {
+      margin: 0 300px;
+      transform: translateY(-160px);
+
+      .gros-titre-section2 {
+        font-size: 33px;
+        color: #333;
+        margin: 0px;
+      }
+
+      .description-section2 {
+        font-size: 18px;
+        color: #333;
+        margin: 20px 0px 0px 0px;
+      }
+
+      @include responsive-mobile {
+        margin: 0 10px;
+        transform: none;
+
+        .gros-titre-section2 {
+          font-size: 26px;
+        }
+
+        .description-section2 {
+          font-size: 16px;
+        }
+      }
+    }
+
+    .product-items-flex {
+      @include pour-flex;
+      gap: 20px;
+      padding: 20px 20px 10px 20px;
+      transform: translateY(-80px);
+
+      .product-item1 img,
+      .product-item2 img,
+      .product-item3 img {
+        width: 200px;
+        height: auto;
+      }
+
+      .product-item1,
+      .product-item2,
+      .product-item3 {
+        cursor: pointer;
+        will-change: transform;
+        transition: transform 0.22s ease, box-shadow 0.22s ease;
+      }
+
+      .product-item1:hover,
+      .product-item2:hover,
+      .product-item3:hover {
+        transform: translateY(-8px) scale(1.03);
+        box-shadow: 0 12px 20px #d4af37;
+      }
+
+      .product-item1,
+      .product-item2,
+      .product-item3 {
+        background-color: $secondary-color;
+        width: 200px;
+        margin: 0;
+
+        .titre-item1,
+        .titre-item2,
+        .titre-item3 {
+          @include titre-items;
+        }
+
+        .description-item1,
+        .description-item2,
+        .description-item3 {
+          @include description-items;
+        }
+
+        .divider-gradient {
+          @include divider-gradient1;
+        }
+      }
+
+      .sales-items {
+        width: 200px;
+        margin: 0;
+        text-align: center;
+
+        .bouts-titres {
+          margin-top: 20px;
+
+          .bout-titre1,
+          .bout-titre2,
+          .bout-titre3 {
+            color: $primary-color;
+            margin: 0px;
+          }
+        }
+
+        .description-sales {
+          color: $primary-color;
+        }
+
+        .lutin-content-icone {
+          width: 100%;
+          height: auto;
+          max-width: 110px;
+          margin: 10px auto 0px auto;
+          display: block;
+        }
+
+        .bouton-achat-section2 {
+          @include button-style1;
+          @include button-style-hover($hover-bg-color, $box-shadow-hover);
+        }
+      }
+
+      @include responsive-mobile {
+        flex-direction: column;
+        align-items: center;
+        transform: none;
+
+        .product-item1,
+        .product-item2,
+        .product-item3 {
+          width: 90%;
+          max-width: 280px;
+        }
+
+        .sales-items {
+          width: 90%;
+          max-width: 280px;
+
+          .bouton-achat-section2 {
+            display: block;
+            margin: 10px auto;
+          }
+        }
+      }
+    }
+
+    @include responsive-mobile {
+      padding: 100px 10px 0 10px;
+    }
+  }
+
+  .section3 {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    background-image: linear-gradient($linear-gradient-long);
+
+    .fond-text {
+      flex: 1;
+      background-color: #1c352d;
+      padding: 70px 50px;
+
+      .text-content {
+        padding: 0px 190px;
+
+        .gros-titre-section3 {
+          font-size: 33px;
+          color: $secondary-color;
+        }
+
+        .description-text-content {
+          font-size: 18px;
+          color: $secondary-color;
+          margin-bottom: 15px;
+        }
+
+        .icones {
+          display: flex;
+          align-items: center;
+          gap: 20px;
+          padding: 10px 0;
+        }
+
+        .follow-description-text {
+          font-size: 18px;
+          color: $secondary-color;
+          padding-left: 10px;
+        }
+
+        @include responsive-mobile {
+          padding: 0;
+
+          .gros-titre-section3 {
+            font-size: 26px;
+          }
+
+          .description-text-content {
+            font-size: 16px;
+          }
+
+          .icones {
+            flex-direction: column;
+            gap: 10px;
+          }
+        }
+      }
+
+      @include responsive-mobile {
+        padding: 40px 20px;
+      }
+    }
+
+    .fond-image {
+      flex: 1;
+      background-image: url("images-css/meme.png");
+      background-color: $red-wine;
+      background-size: auto;
+      @include img-precision;
+
+      @include responsive-mobile {
+        background-size: cover;
+        height: 250px;
+      }
+    }
+
+    @include responsive-mobile {
+      flex-direction: column;
+    }
+  }
+}
+
+.footer {
+  padding: 50px 0 10px 0px;
+  background: $secondary-color;
+
+  .footer-signup-login {
+    @include pour-flex;
+    gap: 20px;
+
+    .description-signup-login {
+      color: $primary-color;
+    }
+
+    .footer-bouton-sign-up {
+      @include button-style2;
+      @include button-style-hover2($green-sauvage, $box-shadow-hover);
+    }
+
+    .footer-bouton-log-in {
+      @include button-style3;
+      @include button-style-hover($hover-bg-color, $box-shadow-hover);
+    }
+
+    @include responsive-mobile {
+      flex-direction: column;
+      text-align: center;
+      gap: 10px;
+    }
+  }
+
+  .divider-gradient {
+    @include divider-gradient2;
+  }
+
+  .footer-icones {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 70px;
+
+    .footer-question-icone,
+    .footer-coeur-icone,
+    .footer-lettre-icone {
+      .question-icone,
+      .coeur-icone,
+      .lettre-icone {
+        @include footer-icones;
+      }
+
+      .description-question-icone,
+      .description-coeur-icone,
+      .description-lettre-icone {
+        @include description-footer-icones;
+      }
+    }
+
+    @include responsive-mobile {
+      flex-direction: column;
+      gap: 25px;
+
+      .description-footer-icones {
+        max-width: 200px;
+      }
+    }
+  }
+
+  @include responsive-mobile {
+    padding: 30px 0;
+  }
+}

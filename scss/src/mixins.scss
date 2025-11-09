@@ -1,0 +1,129 @@
+$primary-color: #333;
+$secondary-color: #faf3e0;
+$red-wine: #8c1c13;
+$green-sauvage: #7d8f69;
+
+$linear-gradient-color1: 90deg, transparent, #d4af37, transparent;
+$linear-gradient-long: to bottom, #984c46, #925b57, #946966, #946966, #967977,
+  #faf3e0;
+
+$box-shadow-hover: 0 8px 18px #d4af37;
+$hover-bg-color: $red-wine;
+
+$breakpoint-tablet: 992px;
+$breakpoint-mobile: 768px;
+
+@mixin button-style1 {
+  display: inline-block;
+  padding: 14px 28px;
+  border-radius: 9999px;
+  background-color: $secondary-color;
+  color: $primary-color;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: 600;
+  transition: transform 0.12s ease, box-shadow 0.12s ease,
+    background-color 0.12s ease;
+}
+
+@mixin button-style-hover($hover-bg-color, $box-shadow-hover) {
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: $box-shadow-hover;
+    background-color: $hover-bg-color;
+  }
+}
+
+@mixin button-style-hover2($green-sauvage, $box-shadow-hover) {
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: $box-shadow-hover;
+    background-color: $green-sauvage;
+  }
+}
+
+@mixin button-style2 {
+  display: inline-block;
+  padding: 14px 38px;
+  background-color: #8c1c13;
+  color: $primary-color;
+  border: none;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition: transform 0.12s ease, box-shadow 0.12s ease,
+    background-color 0.12s ease;
+}
+
+@mixin button-style3 {
+  display: inline-block;
+  padding: 14px 38px;
+  background-color: #7d8f69;
+  color: $primary-color;
+  border: none;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition: transform 0.12s ease, box-shadow 0.12s ease,
+    background-color 0.12s ease;
+}
+
+@mixin divider-gradient1 {
+  width: min(60%, 280px);
+  height: 3px;
+  margin: 18px auto;
+  border-radius: 8px;
+  background: linear-gradient($linear-gradient-color1);
+}
+
+@mixin divider-gradient2 {
+  width: min(60%, 700px);
+  height: 3px;
+  margin: 18px auto;
+  border-radius: 8px;
+  background: linear-gradient($linear-gradient-color1);
+}
+
+@mixin img-precision {
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+@mixin pour-flex {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+}
+
+@mixin description-items {
+  color: $primary-color;
+  margin: 5px;
+}
+
+@mixin titre-items {
+  color: $primary-color;
+  margin: 5px 0px 0px 2px;
+}
+
+@mixin footer-icones {
+  display: block;
+  margin: 0 auto 10px auto;
+}
+
+@mixin description-footer-icones {
+  text-align: center;
+  max-width: 150px;
+}
+
+@mixin responsive-mobile {
+  @media (max-width: $breakpoint-mobile) {
+    @content;
+  }
+}
+
+@mixin responsive-tablet {
+  @media (max-width: $breakpoint-tablet) {
+    @content;
+  }
+}
